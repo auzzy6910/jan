@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacked Premiums Landing Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .payment-option.selected {
+            outline: 2px solid #2ecc71;
+            outline-offset: 2px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 50;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-green-600">Hacked Premiums</h1>
+            <ul class="flex space-x-6">
+                <li><a href="#features" class="text-gray-600 hover:text-green-600">Features</a></li>
+                <li><a href="#pricing" class="text-gray-600 hover:text-green-600">Pricing</a></li>
+                <li><a href="#contact-section" class="text-gray-600 hover:text-green-600">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-green-600 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-4">Unlock Premium Content with Your Subscription</h2>
+            <p class="text-lg mb-8">Join our community and access exclusive features today!</p>
+            <button class="subscribe-button bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded" onclick="toggleSubscription()">Subscribe Now</button>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section hidden container mx-auto px-4 py-10" id="payment-section">
+        <h2 class="text-2xl font-bold text-center mb-6">Choose a Payment Method</h2>
+        <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow">
+            <button class="payment-option bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded block w-full mb-3" onclick="selectPayment('Credit/Debit Card')">Credit/Debit Card</button>
+            <button class="payment-option paypal bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded block w-full mb-3" onclick="selectPayment('PayPal')">PayPal</button>
+            <button class="payment-option google-pay bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2 px-4 rounded block w-full mb-3" onclick="selectPayment('Google Pay')">Google Pay</button>
+            <button class="payment-option apple-pay bg-black hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded block w-full" onclick="selectPayment('Apple Pay')">Apple Pay</button>
+        </div>
+        <div class="confirmation-message hidden max-w-md mx-auto mt-4 p-3 border border-green-500 text-green-500 text-center rounded" id="confirmation-message"></div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Pricing Plans</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Basic Packages -->
+                <div class="bg-gray-100 p-6 rounded-lg shadow">
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Basic Packages</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between">
+                            <span class="font-semibold">Spotify Premium</span>
+                            <span>$20/month</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="font-semibold">Canva Pro</span>
+                            <span>$30/month</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Premium Packages -->
+                <div class="bg-gray-100 p-6 rounded-lg shadow">
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Premium Packages</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between">
+                            <span class="font-semibold">Netflix Premium</span>
+                            <span>$50/month</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="font-semibold">Microsoft 365</span>
+                            <span>$60/month</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="font-semibold">Adobe Premium Suite</span>
+                            <span>$80/month</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Why Subscribe?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-3">Netflix Premium Access</h3>
+                    <p class="text-gray-600">Stream unlimited movies and TV shows in 4K Ultra HD with Netflix Premium, including exclusive originals like Stranger Things and Squid Game.</p>
+                    <!-- Video: Showcases Netflix's ad-free streaming, 4K content, and exclusive shows, with a CTA for $50/month subscription or free trial -->
+                    <button class="mt-4 bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded" onclick="showVideo('Netflix Premium', 'https://www.w3schools.com/html/mov_bbb.mp4')">Watch Ad</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-3">Adobe Premium Suite</h3>
+                    <p class="text-gray-600">Unlock the full Adobe Creative Cloud suite, including Photoshop, Illustrator, and Premiere Pro, for professional-grade creative tools.</p>
+                    <!-- Video: Highlights Adobe Creative Cloud tools, creative workflows, with a CTA for $80/month subscription -->
+                    <button class="mt-4 bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded" onclick="showVideo('Adobe Premium Suite', 'https://www.w3schools.com/html/mov_bbb.mp4')">Watch Ad</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-3">Spotify Premium</h3>
+                    <p class="text-gray-600">Enjoy ad-free music streaming, offline playback, and high-quality audio with Spotify Premium.</p>
+                    <!-- Video: Emphasizes ad-free listening, offline mode, and personalization, with a CTA for $20/month or 1-month free trial -->
+                    <button class="mt-4 bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded" onclick="showVideo('Spotify Premium', 'https://www.w3schools.com/html/mov_bbb.mp4')">Watch Ad</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-3">Microsoft 365</h3>
+                    <p class="text-gray-600">Access premium productivity tools like Word, Excel, and Teams with a Microsoft 365 subscription, plus 1TB of cloud storage.</p>
+                    <!-- Video: Showcases productivity tools, cloud storage, and collaboration features, with a CTA for $60/month subscription -->
+                    <button class="mt-4 bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded" onclick="showVideo('Microsoft 365', 'https://www.w3schools.com/html/mov_bbb.mp4')">Watch Ad</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-3">Canva Pro</h3>
+                    <p class="text-gray-600">Create stunning designs with Canva Pro, including access to premium templates, stock photos, and advanced design tools.</p>
+                    <!-- Video: Demonstrates Canva's design tools, templates, and ease of use, with a CTA for $30/month or free trial -->
+                    <button class="mt-4 bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded" onclick="showVideo('Canva Pro', 'https://www.w3schools.com/html/mov_bbb.mp4')">Watch Ad</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section hidden container mx-auto px-4 py-10" id="contact-section">
+        <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold">Contact Us</h2>
+                <button class="text-gray-600 hover:text-green-600" onclick="toggleContactSection()">Close</button>
+            </div>
+            <div class="contact-form" id="contact-form">
+                <h3 class="text-xl font-semibold mb-4">Send us a message</h3>
+                <input type="text" id="email-subject" placeholder="Subject" class="w-full p-2 mb-3 rounded border border-gray-300">
+                <textarea id="email-message" placeholder="Your message" class="w-full p-2 mb-3 rounded border border-gray-300" rows="4"></textarea>
+                <button class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded w-full" onclick="showNameSection()">Send Message</button>
+            </div>
+            <div class="name-section hidden mt-4" id="name-section">
+                <h3 class="text-xl font-semibold mb-4">Enter Your Details</h3>
+                <input type="text" id="user-name" placeholder="Your Name" class="w-full p-2 mb-3 rounded border border-gray-300">
+                <textarea id="final-message" placeholder="Your message" class="w-full p-2 mb-3 rounded border border-gray-300" rows="4"></textarea>
+                <button class="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded w-full" onclick="sendEmail()">Submit</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">Contact us at <a href="#" class="underline" onclick="toggleContactSection()">auzzy6910@gmail.com</a></p>
+            <p>&copy; 2025 Hacked Premiums. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div class="modal" id="video-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeVideo()">&times;</span>
+            <h3 class="text-xl font-semibold mb-4" id="video-title"></h3>
+            <video controls class="w-full rounded">
+                <source id="video-source" src="" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        function toggleSubscription() {
+            const button = document.querySelector('.subscribe-button');
+            const paymentSection = document.querySelector('#payment-section');
+            const confirmationMessage = document.querySelector('#confirmation-message');
+            const isSubscribed = button.classList.contains('subscribed');
+
+            if (isSubscribed) {
+                button.classList.remove('subscribed');
+                button.textContent = 'Subscribe Now';
+                paymentSection.classList.add('hidden');
+                confirmationMessage.classList.add('hidden');
+                clearSelectedPayment();
+            } else {
+                button.classList.add('subscribed');
+                button.textContent = 'Unsubscribe';
+                paymentSection.classList.remove('hidden');
+            }
+        }
+
+        function selectPayment(method) {
+            const confirmationMessage = document.querySelector('#confirmation-message');
+            const paymentButtons = document.querySelectorAll('.payment-option');
+
+            // Clear previous selection
+            clearSelectedPayment();
+
+            // Highlight selected button
+            const selectedButton = Array.from(paymentButtons).find(button => button.textContent === method);
+            if (selectedButton) {
+                selectedButton.classList.add('selected');
+            }
+
+            // Show confirmation message
+            confirmationMessage.textContent = `Selected payment method: ${method}`;
+            confirmationMessage.classList.remove('hidden');
+        }
+
+        function clearSelectedPayment() {
+            const paymentButtons = document.querySelectorAll('.payment-option');
+            paymentButtons.forEach(button => button.classList.remove('selected'));
+        }
+
+        function toggleContactSection() {
+            const contactSection = document.querySelector('#contact-section');
+            const nameSection = document.querySelector('#name-section');
+            contactSection.classList.toggle('hidden');
+            nameSection.classList.add('hidden');
+            document.querySelector('#email-subject').value = '';
+            document.querySelector('#email-message').value = '';
+            document.querySelector('#user-name').value = '';
+            document.querySelector('#final-message').value = '';
+        }
+
+        function showNameSection() {
+            const nameSection = document.querySelector('#name-section');
+            const emailMessage = document.querySelector('#email-message').value;
+            document.querySelector('#final-message').value = emailMessage; // Pre-fill final message with initial message
+            nameSection.classList.remove('hidden');
+        }
+
+        function sendEmail() {
+            const subject = document.querySelector('#email-subject').value;
+            const name = document.querySelector('#user-name').value;
+            const message = document.querySelector('#final-message').value;
+            const email = 'auzzy6910@gmail.com';
+            const fullMessage = `From: ${name}\n\n${message}`;
+            const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullMessage)}`;
+            window.location.href = mailtoLink;
+            toggleContactSection(); // Hide the contact section
+            document.querySelector('#name-section').classList.add('hidden'); // Hide the name section
+            document.querySelector('#email-subject').value = '';
+            document.querySelector('#email-message').value = '';
+            document.querySelector('#user-name').value = '';
+            document.querySelector('#final-message').value = '';
+        }
+
+        function showVideo(feature, videoUrl) {
+            const modal = document.querySelector('#video-modal');
+            const videoTitle = document.querySelector('#video-title');
+            const videoSource = document.querySelector('#video-source');
+            videoSource.src = videoUrl; // Set the video URL
+            videoTitle.textContent = `${feature} Advertisement`;
+            modal.style.display = 'flex';
+            document.querySelector('video').load(); // Reload video to apply new source
+        }
+
+        function closeVideo() {
+            const modal = document.querySelector('#video-modal');
+            const video = document.querySelector('video');
+            video.pause(); // Pause the video when closing
+            modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
